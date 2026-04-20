@@ -1,0 +1,261 @@
+.list-container {
+  width: 100%;
+  min-height: 80vh;
+  padding: 2rem 1rem;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.emp-table {
+  background: #f8f9fa;
+  padding: 1.5rem;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  max-width: 1200px;
+  width: 100%;
+  overflow-x: auto;
+
+  
+  h2 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+    font-weight: 600;
+  }
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+    
+    th {
+      background: linear-gradient(135deg, #3498db, #2980b9);
+      color: white;
+      padding: 1rem 0.75rem;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.95rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      
+      &:first-child {
+        border-top-left-radius: 10px;
+      }
+      
+      &:last-child {
+        border-top-right-radius: 10px;
+      }
+    }
+    
+    tr {
+      transition: all 0.3s ease;
+      &:nth-child(even) {
+        background: #f8f9fa;
+      }
+      
+      &:hover {
+        background: #e3f2fd;
+        transform: scale(1.01);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      }
+      
+      td {
+        padding: 1rem 0.75rem;
+        border-bottom: 1px solid #e1e8ed;
+        
+        button {
+          padding: 0.5rem 1rem;
+          border: none;
+          border-radius: 6px;
+          cursor: pointer;
+          font-size: 0.85rem;
+          font-weight: 600;
+          transition: all 0.3s ease;
+          
+          &:first-of-type {
+            background: #27ae60;
+            color: white;
+            margin-right: 0.5rem;
+            &:hover {
+              background: #229954;
+              transform: translateY(-1px);
+            }
+          }
+          
+          &:last-of-type {
+            background: #e74c3c;
+            color: white;
+            &:hover {
+              background: #c0392b;
+              transform: translateY(-1px);
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #f8f9fa;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+  z-index: 1000;
+  max-width: 400px;
+  width: 90%;
+  animation: modalSlideIn 0.3s ease;
+  backdrop-filter: blur(5px);
+
+  
+  h2 {
+    margin-bottom: 1.5rem;
+    color: #2c3e50;
+    text-align: center;
+  }
+  
+    .input {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    margin-bottom: 1rem;
+    border: 2px solid #e1e8ed;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: #f0f2f5;
+    color: #2c3e50;
+    
+    & {
+      color: #34495e;
+      
+      option {
+        background: #f8f9fa;
+        color: #2c3e50;
+        padding: 0.5rem;
+      }
+    }
+    
+    &:focus {
+      outline: none;
+      border-color: #3498db;
+      box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+      background: #f8f9fa;
+    }
+    
+    &:hover {
+      border-color: #bdc3c7;
+    }
+
+    
+    &[type="date"] {
+      &::-webkit-calendar-picker-indicator {
+        cursor: pointer;
+        opacity: 0.6;
+      }
+    }
+
+    
+    &:last-of-type {
+      background: linear-gradient(135deg, #3498db, #2980b9);
+      color: white;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 1rem;
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(52, 152, 219, 0.4);
+      }
+    }
+  }
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -60%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+.route {
+  margin-top: 1.5rem;
+  text-align: center;
+  
+  button {
+    background: #95a5a6;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      background: #7f8c8d;
+      transform: scale(1.05);
+    }
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .emp-table {
+    padding: 1rem;
+    
+    h2 {
+      font-size: 1.4rem;
+    }
+    
+    table {
+      min-width: 600px;
+      
+      th, td {
+        padding: 0.75rem 0.5rem;
+        font-size: 0.9rem;
+      }
+    }
+  }
+  
+  .modal {
+    padding: 1.5rem;
+    margin: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .list-container {
+    padding: 1rem 0.5rem;
+  }
+  
+  .emp-table table th, .emp-table table td {
+    padding: 0.5rem 0.25rem;
+    font-size: 0.85rem;
+  }
+}
+
+// Backdrop for modal (add to HTML if needed: ::before pseudo or separate div)
+.modal::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: -1;
+}

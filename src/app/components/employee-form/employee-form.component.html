@@ -1,0 +1,88 @@
+<div class="form-container">
+    <div class="form">
+        <h1>Registeration Form</h1>
+        <form [formGroup]="regForm" (ngSubmit)="addEmp()">
+            <div class="input-field">
+                <label >Employee Name</label>
+                <input type="text" formControlName="name">
+                <div class="error" *ngIf="regForm.controls['name'].errors?.['touched'] && !regForm.controls['name'].value">
+                    <span>Name is required</span>
+                </div>
+            </div>
+            <div class="input-field">
+                <label >Mobile</label>
+                <input type="text" formControlName="mobile">
+                <div class="error" *ngIf="regForm.controls['mobile'].errors?.['required'] && regForm.controls['mobile'].errors?.['touched']">
+                    <span>mobile is required</span>
+                </div>
+            </div>
+             <div class="input-field">
+                <label >Department</label>
+                <select name="department" id="department" formControlName="department">
+                    <option *ngFor="let depart of department" [value]="depart">{{depart}}</option>
+                </select>
+                <div class="error" *ngIf="regForm.controls['department'].errors?.['required'] && regForm.controls['department'].errors?.['touched']">
+                    <span>department is required</span>
+                </div>
+
+            </div>
+
+            <div class="input-field">
+                <label >Gender</label>
+                <select name="gender" id="gender" formControlName="gender">
+                    <option value="">-- Choose gender --</option>
+                    <option value="m">male</option>
+                    <option value="f">female</option>
+                </select>
+                <div class="error" *ngIf="regForm.controls['gender'].errors?.['required'] && regForm.controls['gender'].errors?.['touched']">
+                    <span>Gender is required</span>
+                </div>
+
+            </div>
+            <div class="input-field">
+                <label >Date of Birth</label>
+                <input type="date" formControlName="dob">
+                <div class="error" *ngIf="regForm.controls['dob'].errors?.['required'] && regForm.controls['dob'].errors?.['touched']">
+                    <span>Dob is required</span>
+                </div>
+            </div>
+            <div class="input-field">
+                <label >Email</label>
+                <input type="email" formControlName="email">
+                <div class="error" *ngIf="regForm.controls['email'].errors?.['required'] && regForm.controls['email'].errors?.['touched']">
+                    <span>Email is required</span>
+                </div>
+            </div>
+             <div class="input-field">
+                <label >salary</label>
+                <input type="text" formControlName="salary">
+                <div class="error" *ngIf="regForm.controls['salary'].errors?.['required'] && regForm.controls['salary'].errors?.['touched']">
+                    <span>Salary is required</span>
+                </div>
+            </div>
+             <div class="input-field">
+                <label >Password</label>
+                <input type="password" formControlName="password">
+                <div class="error" *ngIf="regForm.controls['password'].errors?.['required'] && regForm.controls['password'].errors?.['touched']">
+                    <span>password is required</span>
+                </div>
+            </div>
+             <div class="input-field">
+                <label >Confirm password</label>
+                <input type="password">
+                <div class="error" *ngIf="false">
+                    <span>Confirm password is required and should match</span>
+                </div>
+            </div>
+            <div class="input-field">
+                <div class="button">
+                    <button>Submit</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="route">
+    <button routerLink="/list">list</button>
+</div>
